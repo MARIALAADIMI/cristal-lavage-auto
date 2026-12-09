@@ -92,19 +92,9 @@ img{max-width:100%;display:block}
 .card li::before{content:"";flex:none;width:14px;height:14px;margin-top:5px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .card .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;color:var(--muted);font-size:14px}
 .card.top{border-color:#bb9551}
-.tar-h{margin:46px 0 16px;font:700 26px "Playfair Display",Georgia,serif;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
-.tar-h span{font:500 18px Inter,sans-serif;color:var(--gold)}
-.tarifs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tarifs li{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(140deg,#201a15,#111113)}
-.tarifs li div{flex:1;min-width:0;display:flex;flex-direction:column}
-.tarifs li b{font-weight:600}
-.tarifs li div span{color:var(--muted);font-size:14px;align-self:flex-start}
-.tarifs .add{display:inline-flex;align-items:center;justify-content:center}
-.tarifs strong{font:700 22px "Playfair Display",Georgia,serif;color:var(--goldl);white-space:nowrap}
 .promo{margin-top:22px;padding:16px 18px;border:1px solid #bb9551;border-radius:16px;background:#1b1916;color:#e8e2d8}
 .promo span{display:block;margin-top:4px;color:var(--gold)}
-@media(max-width:700px){.tarifs{grid-template-columns:minmax(0,1fr)}.tarifs li{gap:10px;padding:12px 14px}.tarifs strong{font-size:19px}.card .ft{flex-wrap:wrap}.card .ft span{white-space:nowrap}}
-@media(max-width:600px){.tarifs .add{width:auto;padding-inline:12px}}
+@media(max-width:700px){.card .ft{flex-wrap:wrap}.card .ft span{white-space:nowrap}}
 .badge{position:absolute;z-index:2;top:14px;right:14px;background:var(--grad);color:#15110a;font-weight:700;font-size:13px;padding:5px 12px;border-radius:20px}
 /* shop */
 .shop{background:var(--panel);border-block:1px solid var(--line)}
@@ -234,8 +224,6 @@ footer h3{font-size:19px;color:var(--goldl);margin-bottom:8px}
       <p>Voitures SUV et 4x4 : +15 DH. Produits de qualité professionnelle, service rapide et espace d'attente.</p>
     </div>
     <div class="svc" id="svc"></div>
-    <h3 class="tar-h">Tous nos tarifs <span dir="rtl" lang="ar">لائحة الأثمنة</span></h3>
-    <ul class="tarifs" id="tarifs"></ul>
     <p class="promo">🎁 <b>Parrainez un ami</b> (nouveau client) et profitez de <b>-50 %</b> sur votre prochain lavage complet ! <span dir="rtl" lang="ar">جيب صاحبك وربح 50%- على غسيلك الكامل القادم</span></p>
   </div>
 </section>
@@ -344,13 +332,13 @@ const G='#e9bd65';
 /* ---------- services ---------- */
 const S=[
  {id:'ext',n:'Lavage extérieur',ar:'غسيل خارجي',p:40,img:'lavage.jpg',alt:'Lavage haute pression d\'une voiture noire',ic:'drop',l:['Prélavage haute pression','Mousse active et lavage main','Jantes, pneus et séchage microfibre']},
- {id:'int',n:'Lavage intérieur',ar:'غسيل داخلي',p:50},
- {id:'complet',n:'Lavage complet',ar:'غسيل كامل',p:70,img:'interieur.jpg',alt:'Habitacle propre d\'une voiture',ic:'seat',top:1,l:['Lavage extérieur complet','Aspiration sièges, tapis et coffre','Tableau de bord et vitres']},
- {id:'moto',n:'Lavage moto',ar:'غسيل الدراجات النارية',p:20},
- {id:'tapis',n:'Lavage tapis',ar:'غسيل الزرابي',p:15,u:' / m²'},
- {id:'moteur',n:'Lavage moteur',ar:'غسيل المحرك',p:60},
- {id:'vapeur',n:'Lavage pro / vapeur',ar:'غسيل برو بالبخار',p:130},
- {id:'sieges',n:'Sièges & plafond',ar:'تنظيف المقاعد والسقف',p:250},
+ {id:'int',n:'Lavage intérieur',ar:'غسيل داخلي',p:50,img:'interieur.jpg',alt:'Habitacle propre d\'une voiture',ic:'seat',l:['Aspiration sièges, tapis et coffre','Tableau de bord et plastiques','Vitres intérieures']},
+ {id:'complet',n:'Lavage complet',ar:'غسيل كامل',p:70,img:'services/complet.jpg',alt:'Voiture noire propre et brillante',ic:'shine',top:1,l:['Lavage extérieur complet','Lavage intérieur complet','Finitions et séchage microfibre']},
+ {id:'moto',n:'Lavage moto',ar:'غسيل الدراجات النارية',p:20,img:'services/moto.jpg',alt:'Lavage d\'une moto au jet',ic:'drop',l:['Lavage au jet et mousse','Jantes et carrosserie','Séchage soigné']},
+ {id:'tapis',n:'Lavage tapis',ar:'غسيل الزرابي',p:15,u:' / m²',img:'services/tapis.jpg',alt:'Tapis propres après lavage',ic:'drop',l:['Tapis et zrabi de maison','Lavage en profondeur','Prix au mètre carré']},
+ {id:'moteur',n:'Lavage moteur',ar:'غسيل المحرك',p:60,img:'services/moteur.jpg',alt:'Compartiment moteur propre',ic:'shine',l:['Dégraissage du compartiment moteur','Rinçage contrôlé','Finition plastiques']},
+ {id:'vapeur',n:'Lavage pro / vapeur',ar:'غسيل برو بالبخار',p:130,img:'services/vapeur.jpg',alt:'Voiture couverte de mousse pendant le lavage',ic:'drop',l:['Lavage professionnel à la vapeur','Extérieur et intérieur','Désinfection des surfaces']},
+ {id:'sieges',n:'Sièges & plafond',ar:'تنظيف المقاعد والسقف',p:250,img:'services/sieges.jpg',alt:'Sièges de voiture propres',ic:'seat',l:['Nettoyage en profondeur des sièges','Nettoyage du plafond','Taches et odeurs traitées']},
  {id:'polissage',n:'Polissage & lustrage',ar:'تلميع وبوليش',p:400,img:'polissage.jpg',alt:'Polissage à la main d\'une carrosserie',ic:'shine',l:['Lavage complet inclus','Polish machine, micro-rayures effacées','Lustrage et brillance profonde']}
 ];
 const IC={
@@ -358,15 +346,13 @@ const IC={
  seat:`<path d="M10 4h10a3 3 0 0 1 3 3v13h4a3 3 0 0 1 3 3v6H7V7a3 3 0 0 1 3-3z" fill="${G}"/><path d="M30 5l1.2 2.8L34 9l-2.8 1.2L30 13l-1.2-2.8L26 9l2.8-1.2z" fill="#fff6d6"/>`,
  shine:`<path d="M18 2l3.5 10.5L32 16l-10.5 3.5L18 30l-3.5-10.5L4 16l10.5-3.5z" fill="${G}"/><path d="M30 24l1.5 3.5L35 29l-3.5 1.5L30 34l-1.5-3.5L25 29l3.5-1.5z" fill="#fff6d6"/>`
 };
-$('svc').innerHTML=S.filter(s=>s.img).map(s=>`<article class="card${s.top?' top':''}">
+$('svc').innerHTML=S.map(s=>`<article class="card${s.top?' top':''}">
  ${s.top?'<span class="badge">Le plus demandé</span>':''}
  <div class="ph"><img src="images/${s.img}" alt="${s.alt}" loading="lazy"><span class="ico"><svg viewBox="0 0 36 36" aria-hidden="true">${IC[s.ic]}</svg></span></div>
- <div class="bd"><h3>${s.n}</h3><div class="price">${s.p} <small>DH</small></div>
+ <div class="bd"><h3>${s.n}</h3><div class="price">${s.p} <small>DH${s.u||''}</small></div>
  <ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>
  <div class="ft"><span dir="rtl" lang="ar">${s.ar}</span><a class="add" href="#reserver" data-svc="${s.id}" style="display:inline-flex;align-items:center">Réserver</a></div></div>
 </article>`).join('');
-$('tarifs').innerHTML=S.map(s=>`<li><div><b>${s.n}</b><span dir="rtl" lang="ar">${s.ar}</span></div><strong>${s.p} DH${s.u||''}</strong><a class="add" href="#reserver" data-svc="${s.id}">Réserver</a></li>`).join('');
-$('tarifs').addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a){$('fsvc').value=a.dataset.svc;fupd()}});
 
 /* ---------- shop ---------- */
 const IMG={shampoo:'shampoo.jpg',wax:'wax.jpg',vitres:'vitres.jpg',micro:'micro.jpg',jantes:'jantes.jpg',plast:'plast.jpg',lave:'lave.jpg',parfum:'parfum.jpg',tapis:'tapis.jpg',housse:'housse.png',support:'support.jpg',chargeur:'chargeur.jpg',aspi:'aspi.jpg'};
